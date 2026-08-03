@@ -1,6 +1,0 @@
-User: Melvin Elizondo
-Azure AD Object ID: 6a25b36d-bdd7-4e97-a2ce-13621bfe94f2
-UPN: melvin.elizondo_prime-group.helios.com#EXT#@heliosexternaldev.onmicrosoft.com
-Alternate Email: melvin.elizondo@qcells.com
-Temporary Password: TempPass123!@#71925
-Created: Mon Jun 22 16:45:26 PDT 2026
