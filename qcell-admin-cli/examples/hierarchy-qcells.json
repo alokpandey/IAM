@@ -1,0 +1,68 @@
+{
+  "organization": {
+    "organizationKey": "qcells",
+    "organizationName": "QCells Corporation"
+  },
+  "hierarchy": [
+    {
+      "level": "region",
+      "key": "us-east",
+      "name": "US East Region",
+      "parentKey": null
+    },
+    {
+      "level": "region",
+      "key": "us-west",
+      "name": "US West Region",
+      "parentKey": null
+    },
+    {
+      "level": "region",
+      "key": "eu-west",
+      "name": "EU West Region",
+      "parentKey": null
+    },
+    {
+      "level": "site",
+      "key": "site-richmond",
+      "name": "Richmond Solar Site",
+      "parentKey": "us-east"
+    },
+    {
+      "level": "site",
+      "key": "site-charlotte",
+      "name": "Charlotte Wind Farm",
+      "parentKey": "us-east"
+    },
+    {
+      "level": "site",
+      "key": "site-portland",
+      "name": "Portland Solar Farm",
+      "parentKey": "us-west"
+    },
+    {
+      "level": "site",
+      "key": "site-seattle",
+      "name": "Seattle Storage Facility",
+      "parentKey": "us-west"
+    },
+    {
+      "level": "site",
+      "key": "site-berlin",
+      "name": "Berlin Solar Farm",
+      "parentKey": "eu-west"
+    },
+    {
+      "level": "site",
+      "key": "site-munich",
+      "name": "Munich Battery Storage",
+      "parentKey": "eu-west"
+    }
+  ],
+  "adminUser": {
+    "email": "admin@qcells.com",
+    "displayName": "QCells Administrator",
+    "accountEnabled": true
+  }
+}
+

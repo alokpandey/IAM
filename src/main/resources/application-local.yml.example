@@ -1,0 +1,34 @@
+# Local Development Configuration Example
+# Copy this file to application-local.yml and update with your local values
+# application-local.yml is in .gitignore and will not be committed
+
+spring:
+  # Azure SQL Database configuration (for local development)
+  datasource:
+    url: jdbc:sqlserver://localhost:1433;databaseName=iamdb;encrypt=true;trustServerCertificate=true
+    username: sa
+    password: YourStrong@Passw0rd
+
+  # Security configuration
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://login.microsoftonline.com/your-tenant-id/v2.0
+          audiences: api://your-api-client-id
+
+# Azure AD Graph API configuration
+azure:
+  ad:
+    tenant-id: your-external-tenant-id
+    client-id: your-client-id
+    client-secret: your-client-secret
+
+# OBO flow mock services configuration (for testing)
+obo:
+  service1:
+    client-id: service1-client-id
+    client-secret: service1-client-secret
+  service2:
+    scope: api://service2-app-id/access_as_user
+

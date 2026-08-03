@@ -1,0 +1,23 @@
+# Development profile configuration
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+
+  devtools:
+    restart:
+      enabled: true
+    livereload:
+      enabled: true
+
+# azure ad configuration for local development
+azure:
+  ad:
+    authentication-mode: CLIENT_CREDENTIALS  # use client credentials for local dev
+
+logging:
+  level:
+    com.iam: DEBUG
+    org.springframework: INFO
+

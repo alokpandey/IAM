@@ -1,0 +1,32 @@
+{
+  "organization": {
+    "organizationKey": "test-delete-apr23-v2",
+    "organizationName": "Test Delete April 23 V2"
+  },
+  "hierarchy": [
+    {
+      "level": "region",
+      "key": "us-west",
+      "name": "US West Region",
+      "parentKey": null
+    },
+    {
+      "level": "site",
+      "key": "site-california-1",
+      "name": "California Solar Farm 1",
+      "parentKey": "us-west"
+    },
+    {
+      "level": "site",
+      "key": "site-nevada-1",
+      "name": "Nevada Solar Farm 1",
+      "parentKey": "us-west"
+    }
+  ],
+  "adminUser": {
+    "email": "testdelete-apr23@heliosexternaldev.onmicrosoft.com",
+    "displayName": "Test Delete User Apr23",
+    "accountEnabled": true
+  }
+}
+

@@ -1,0 +1,22 @@
+{
+  "optionalClaims": {
+    "accessToken": [
+      {
+        "name": "extension_bca3e3f4473a49da96316e7b3aba7b4a_customerId",
+        "source": "user",
+        "essential": false,
+        "additionalProperties": []
+      }
+    ],
+    "idToken": [
+      {
+        "name": "extension_bca3e3f4473a49da96316e7b3aba7b4a_customerId",
+        "source": "user",
+        "essential": false,
+        "additionalProperties": []
+      }
+    ],
+    "saml2Token": []
+  }
+}
+

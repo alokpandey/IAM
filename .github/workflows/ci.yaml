@@ -1,0 +1,102 @@
+name: Continuous Integration (CI)
+
+on:
+  pull_request:
+    branches:
+      - main
+      - develop
+    paths:
+      - .github/workflows/ci.yaml
+      - src/**
+      - shared-libraries/**
+      - pom.xml
+      - Dockerfile
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: arc-runner-set
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'maven'
+
+      - name: Install Maven
+        run: |
+          if ! command -v mvn &> /dev/null; then
+            echo "Maven not found, installing..."
+            sudo apt-get update
+            sudo apt-get install -y maven
+          fi
+          mvn --version
+          java -version
+
+      - name: Build shared library - iam-common-dtos
+        run: |
+          cd shared-libraries/iam-common-dtos
+          mvn clean install -DskipTests
+        
+      - name: Build shared library - iam-graph-sdk-wrapper
+        run: |
+          cd shared-libraries/iam-graph-sdk-wrapper
+          mvn clean install -DskipTests
+
+      - name: Build shared library - iam-security-starter
+        run: |
+          cd shared-libraries/iam-security-starter
+          mvn clean install -DskipTests
+
+      - name: Build main application
+        run: mvn clean package -DskipTests
+
+      - name: Run unit tests only
+        run: |
+          echo "Running unit tests (excluding integration tests)..."
+          mvn test -Dtest='!com.iam.integration.**'
+          echo "Unit tests completed"
+
+      # Integration tests are skipped in CI as they require a deployed service
+      # They run in build-deploy-iam.yaml after deployment completes
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: |
+            **/target/surefire-reports/*.xml
+            **/target/failsafe-reports/*.xml
+          retention-days: 7
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-artifacts
+          path: target/*.jar
+          retention-days: 7
+
+  validate-docker:
+    runs-on: arc-runner-set
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate Dockerfile
+        run: |
+          if [ ! -f Dockerfile ]; then
+            echo "Error: Dockerfile not found"
+            exit 1
+          fi
+          echo "Dockerfile exists"
+
+      - name: Check Dockerfile syntax
+        run: |
+          docker build --no-cache --target build -t iam-service-build-test . || exit 1
+          echo "Dockerfile syntax is valid"
+

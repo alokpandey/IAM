@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: iam
+
+  # allow bean overriding so real repositories can override mocks when using azure-dev profile
+  main:
+    allow-bean-definition-overriding: true
+
+  # note: when using openapi profile, combine with azure-dev profile for database connectivity
+  # example: --spring.profiles.active=azure-dev,openapi
+
+# Server configuration
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+# springdoc-openapi configuration
+springdoc:
+  api-docs:
+    enabled: true
+    path: /api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+  show-actuator: false
+  paths-to-match: /auth/**, /authorize/**, /customers/**, /users/**, /profile/**, /roles/**, /role-assignments/**, /resource-hierarchy/**, /service-principals/**
+  packages-to-scan: com.iam.controller
+
+# disable security for openapi endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+# Logging configuration
+logging:
+  level:
+    root: INFO
+    com.iam: INFO
+    org.springframework: WARN
+

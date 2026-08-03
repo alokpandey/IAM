@@ -1,0 +1,1753 @@
+openapi: 3.0.1
+info:
+  title: QCell IAM Service API
+  description: |
+    identity and access management service for qcell helios platform.
+    provides authentication, authorization, customer management, and user management capabilities.
+
+    **authentication**: all endpoints except /auth/token require bearer jwt token in authorization header.
+
+    **authorization**: endpoints are protected by role-based access control (rbac).
+    required roles are documented in each endpoint description.
+
+    **tenant isolation**: multi-tenant architecture with automatic tenant isolation for user tokens.
+    service principal tokens require explicit tenantId parameter.
+  contact:
+    name: QCell IAM Team
+    email: support@qcell.com
+  version: 1.0.3
+servers:
+- url: https://helios-dev-apim.azure-api.net/iam/v1
+  description: development environment (via apim)
+- url: http://localhost:8080/api
+  description: local development
+security:
+- BearerAuth: []
+tags:
+- name: Authentication
+  description: token validation and issuance operations
+paths:
+  /users/{userId}:
+    get:
+      tags:
+      - user-controller
+      operationId: getUserById
+      parameters:
+      - name: userId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+    put:
+      tags:
+      - user-controller
+      operationId: updateUser
+      parameters:
+      - name: userId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+    delete:
+      tags:
+      - user-controller
+      operationId: deleteUser
+      parameters:
+      - name: userId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "200":
+          description: OK
+  /role-assignments/{assignmentId}:
+    get:
+      tags:
+      - role-assignment-controller
+      operationId: getAssignment
+      parameters:
+      - name: assignmentId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RoleAssignmentDTO'
+    put:
+      tags:
+      - role-assignment-controller
+      operationId: updateAssignment
+      parameters:
+      - name: assignmentId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateRoleAssignmentRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RoleAssignmentDTO'
+    delete:
+      tags:
+      - role-assignment-controller
+      operationId: revokeAssignment
+      parameters:
+      - name: assignmentId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "200":
+          description: OK
+  /resource-hierarchy/{resourceId}:
+    get:
+      tags:
+      - resource-hierarchy-controller
+      operationId: getResource
+      parameters:
+      - name: resourceId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ResourceHierarchyDTO'
+    put:
+      tags:
+      - resource-hierarchy-controller
+      operationId: updateResource
+      parameters:
+      - name: resourceId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateResourceRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ResourceHierarchyDTO'
+    delete:
+      tags:
+      - resource-hierarchy-controller
+      operationId: deleteResource
+      parameters:
+      - name: resourceId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "200":
+          description: OK
+  /profile/me:
+    get:
+      tags:
+      - user-profile-controller
+      operationId: getMyProfile
+      parameters:
+      - name: email
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+    put:
+      tags:
+      - user-profile-controller
+      operationId: updateMyProfile
+      parameters:
+      - name: email
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserProfileUpdateRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+  /customers/{tenantId}:
+    get:
+      tags:
+      - customer-controller
+      operationId: getCustomer
+      parameters:
+      - name: tenantId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Customer'
+    put:
+      tags:
+      - customer-controller
+      operationId: updateCustomer
+      parameters:
+      - name: tenantId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Customer'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Customer'
+    delete:
+      tags:
+      - customer-controller
+      operationId: deactivateCustomer
+      parameters:
+      - name: tenantId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "200":
+          description: OK
+  /users:
+    get:
+      tags:
+      - user-controller
+      operationId: getAllUsers
+      parameters:
+      - name: activeOnly
+        in: query
+        required: false
+        schema:
+          type: boolean
+          default: false
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserResponse'
+    post:
+      tags:
+      - user-controller
+      operationId: createUser
+      parameters:
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+  /users/{userId}/retry-sync:
+    post:
+      tags:
+      - user-controller
+      operationId: retrySync
+      parameters:
+      - name: userId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+  /service-principals:
+    get:
+      tags:
+      - service-principal-controller
+      operationId: listServicePrincipals
+      parameters:
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ServicePrincipalDTO'
+    post:
+      tags:
+      - service-principal-controller
+      operationId: registerServicePrincipal
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterServicePrincipalRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ServicePrincipalDTO'
+  /roles:
+    get:
+      tags:
+      - role-controller
+      operationId: getAllRoles
+      parameters:
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RoleDTO'
+    post:
+      tags:
+      - role-controller
+      operationId: createRole
+      parameters:
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateRoleRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RoleDTO'
+  /role-assignments:
+    post:
+      tags:
+      - role-assignment-controller
+      operationId: assignRole
+      parameters:
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssignRoleRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RoleAssignmentDTO'
+  /resource-hierarchy:
+    get:
+      tags:
+      - resource-hierarchy-controller
+      operationId: getAllResources
+      parameters:
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ResourceHierarchyDTO'
+    post:
+      tags:
+      - resource-hierarchy-controller
+      operationId: createResource
+      parameters:
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateResourceRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ResourceHierarchyDTO'
+  /public/seed/list-users:
+    post:
+      tags:
+      - seed-controller
+      operationId: listUsers
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: object
+  /public/seed/hierarchical-rbac:
+    post:
+      tags:
+      - seed-controller
+      operationId: seedHierarchicalRbac
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: object
+  /profile/me/change-password:
+    post:
+      tags:
+      - user-profile-controller
+      operationId: changeMyPassword
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePasswordRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+  /customers:
+    get:
+      tags:
+      - customer-controller
+      operationId: getAllCustomers
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Customer'
+    post:
+      tags:
+      - customer-controller
+      operationId: createCustomer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Customer'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Customer'
+  /authorize/check:
+    post:
+      tags:
+      - authorization-controller
+      operationId: checkAuthorization
+      parameters:
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthorizationCheckRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AuthorizationCheckResponse'
+  /authorize/check-batch:
+    post:
+      tags:
+      - authorization-controller
+      operationId: checkAuthorizationBatch
+      parameters:
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BatchAuthorizationCheckRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/BatchAuthorizationCheckResponse'
+  /auth/validate:
+    post:
+      tags:
+      - Authentication
+      summary: validate jwt token
+      description: validates jwt token and returns enriched user or service principal
+        information. supports both user tokens and service principal tokens.
+      operationId: validateToken
+      parameters:
+      - name: Authorization
+        in: header
+        description: authorization header with bearer token
+        required: false
+        schema:
+          type: string
+        example: Bearer eyJ0eXAiOiJKV1QiLCJhbGci...
+      responses:
+        "200":
+          description: token validation result
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/TokenValidationResponse'
+      security:
+      - BearerAuth: []
+  /auth/token:
+    post:
+      tags:
+      - Authentication
+      operationId: getServicePrincipalToken
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+  /auth/token/obo:
+    post:
+      tags:
+      - Authentication
+      operationId: getOnBehalfOfToken
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OboTokenRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+  /auth/check-access:
+    post:
+      tags:
+      - Authentication
+      summary: check user authorization
+      description: |
+        evaluates whether a user has permission to perform an action on a resource.
+
+        uses hierarchical rbac with opa policy evaluation:
+        - checks user's scope assignments (role + resource)
+        - validates role has required permission
+        - applies hierarchical inheritance (parent access grants child access)
+
+        **SECURITY MODEL - three use cases**:
+
+        1. **self-check (regular users)**:
+           - omit userId and tenantId from request body
+           - system derives both from authenticated JWT token
+           - no special permission/role required
+           - user can only check their own access
+
+        2. **admin override (iam admins)**:
+           - include userId in request body to check another user's access
+           - omit tenantId (system enforces same-tenant restriction)
+           - requires 'iam.auth.check-access' permission (assigned to iam-admin role)
+           - admin can only check users in their own tenant (tenant isolation enforced)
+
+        3. **service principal delegation**:
+           - include both userId and tenantId in request body
+           - requires 'iam.authorization.delegate' azure entra app role
+           - can check any user in any tenant (cross-tenant allowed)
+
+        **example request (self-check)**:
+        ```json
+        {
+          "action": "device.read",
+          "resourceId": "789e4567-e89b-12d3-a456-426614174000"
+        }
+        ```
+
+        **example request (admin override)**:
+        ```json
+        {
+          "userId": "123e4567-e89b-12d3-a456-426614174000",
+          "action": "device.read",
+          "resourceId": "789e4567-e89b-12d3-a456-426614174000"
+        }
+        ```
+
+        **example request (service principal)**:
+        ```json
+        {
+          "userId": "123e4567-e89b-12d3-a456-426614174000",
+          "tenantId": "456e4567-e89b-12d3-a456-426614174000",
+          "action": "device.read",
+          "resourceId": "789e4567-e89b-12d3-a456-426614174000"
+        }
+        ```
+
+        **example response (allowed)**:
+        ```json
+        {
+          "allowed": true,
+          "userId": "123e4567-e89b-12d3-a456-426614174000",
+          "action": "device.read",
+          "resourceId": "789e4567-e89b-12d3-a456-426614174000",
+          "tenantId": "456e4567-e89b-12d3-a456-426614174000",
+          "reason": "access granted",
+          "timestamp": "2024-01-15T10:30:00Z"
+        }
+        ```
+
+        **example response (denied)**:
+        ```json
+        {
+          "allowed": false,
+          "userId": "123e4567-e89b-12d3-a456-426614174000",
+          "action": "device.write",
+          "resourceId": "789e4567-e89b-12d3-a456-426614174000",
+          "tenantId": "456e4567-e89b-12d3-a456-426614174000",
+          "reason": "user roles do not have the required permission",
+          "timestamp": "2024-01-15T10:30:00Z"
+        }
+        ```
+      operationId: checkAccess
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckAccessRequest'
+        required: true
+      responses:
+        "400":
+          description: invalid request
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/CheckAccessResponse'
+        "401":
+          description: unauthorized - invalid or missing token
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/CheckAccessResponse'
+        "404":
+          description: resource not found
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/CheckAccessResponse'
+        "200":
+          description: authorization decision returned
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/CheckAccessResponse'
+      security:
+      - BearerAuth: []
+  /users/email/{email}:
+    get:
+      tags:
+      - user-controller
+      operationId: getUserByEmail
+      parameters:
+      - name: email
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+  /service-principals/{clientId}:
+    get:
+      tags:
+      - service-principal-controller
+      operationId: getServicePrincipal
+      parameters:
+      - name: clientId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ServicePrincipalDTO'
+    delete:
+      tags:
+      - service-principal-controller
+      operationId: deleteServicePrincipal
+      parameters:
+      - name: clientId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+  /roles/scope/{scopeType}:
+    get:
+      tags:
+      - role-controller
+      operationId: getRolesByScope
+      parameters:
+      - name: scopeType
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RoleDTO'
+  /role-assignments/user/{userId}:
+    get:
+      tags:
+      - role-assignment-controller
+      operationId: getUserAssignments
+      parameters:
+      - name: userId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RoleAssignmentDTO'
+  /role-assignments/resource/{resourceId}:
+    get:
+      tags:
+      - role-assignment-controller
+      operationId: getResourceAssignments
+      parameters:
+      - name: resourceId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RoleAssignmentDTO'
+  /resource-hierarchy/{parentId}/children:
+    get:
+      tags:
+      - resource-hierarchy-controller
+      operationId: getChildren
+      parameters:
+      - name: parentId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ResourceHierarchyDTO'
+  /profile/me/activity:
+    get:
+      tags:
+      - user-profile-controller
+      operationId: getMyActivity
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /health:
+    get:
+      tags:
+      - health-controller
+      operationId: health
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: object
+  /customers/code/{organizationKey}:
+    get:
+      tags:
+      - customer-controller
+      operationId: getCustomerByCode
+      parameters:
+      - name: organizationKey
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Customer'
+  /authorize/permissions/{userId}:
+    get:
+      tags:
+      - authorization-controller
+      operationId: getUserPermissions
+      parameters:
+      - name: userId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  type: string
+  /authorize/permissions/me:
+    get:
+      tags:
+      - authorization-controller
+      operationId: getMyPermissions
+      parameters:
+      - name: tenantId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  type: string
+components:
+  schemas:
+    UserRequest:
+      required:
+      - displayName
+      - email
+      type: object
+      properties:
+        email:
+          type: string
+        displayName:
+          maxLength: 256
+          minLength: 1
+          type: string
+        accountEnabled:
+          type: boolean
+    UserResponse:
+      type: object
+      properties:
+        databaseId:
+          type: string
+        id:
+          type: string
+        email:
+          type: string
+        userPrincipalName:
+          type: string
+        displayName:
+          type: string
+        givenName:
+          type: string
+        surname:
+          type: string
+        accountEnabled:
+          type: boolean
+        extensionAttributes:
+          type: object
+          additionalProperties:
+            type: string
+        jobTitle:
+          type: string
+        department:
+          type: string
+        officeLocation:
+          type: string
+        mobilePhone:
+          type: string
+        businessPhone:
+          type: string
+        createdDateTime:
+          type: string
+          format: date-time
+        lastModifiedDateTime:
+          type: string
+          format: date-time
+    UpdateRoleAssignmentRequest:
+      type: object
+      properties:
+        expiresAt:
+          type: string
+          format: date-time
+        isActive:
+          type: boolean
+    RoleAssignmentDTO:
+      type: object
+      properties:
+        scopeAssignmentId:
+          type: string
+          format: uuid
+        tenantId:
+          type: string
+          format: uuid
+        userId:
+          type: string
+          format: uuid
+        roleId:
+          type: string
+          format: uuid
+        roleName:
+          type: string
+        resourceId:
+          type: string
+          format: uuid
+        resourceName:
+          type: string
+        scopeType:
+          type: string
+        assignedBy:
+          type: string
+        assignedAt:
+          type: string
+          format: date-time
+        expiresAt:
+          type: string
+          format: date-time
+        isActive:
+          type: boolean
+        createdAtUTC:
+          type: string
+          format: date-time
+        createdBy:
+          type: string
+    UpdateResourceRequest:
+      type: object
+      properties:
+        resourceName:
+          maxLength: 255
+          minLength: 0
+          type: string
+        description:
+          maxLength: 1000
+          minLength: 0
+          type: string
+        metadata:
+          type: string
+        isActive:
+          type: boolean
+    ResourceHierarchyDTO:
+      type: object
+      properties:
+        resourceId:
+          type: string
+          format: uuid
+        tenantId:
+          type: string
+          format: uuid
+        parentResourceId:
+          type: string
+          format: uuid
+        resourceType:
+          type: string
+        resourceName:
+          type: string
+        description:
+          type: string
+        isActive:
+          type: boolean
+        createdAtUTC:
+          type: string
+          format: date-time
+        createdBy:
+          type: string
+        updatedAtUTC:
+          type: string
+          format: date-time
+        updatedBy:
+          type: string
+        children:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResourceHierarchyDTO'
+    UserProfileUpdateRequest:
+      type: object
+      properties:
+        displayName:
+          type: string
+    Customer:
+      type: object
+      properties:
+        tenantId:
+          type: string
+          format: uuid
+        organizationKey:
+          type: string
+        organizationName:
+          type: string
+        subscriptionTier:
+          type: string
+        maxUsers:
+          type: integer
+          format: int32
+        isActive:
+          type: boolean
+        isDeleted:
+          type: boolean
+        deletedAtUTC:
+          type: string
+          format: date-time
+        createdAtUTC:
+          type: string
+          format: date-time
+        updatedAtUTC:
+          type: string
+          format: date-time
+        createdBy:
+          type: string
+        updatedBy:
+          type: string
+        validFrom:
+          type: string
+          format: date-time
+        validTo:
+          type: string
+          format: date-time
+    RegisterServicePrincipalRequest:
+      required:
+      - clientId
+      - displayName
+      - principalType
+      type: object
+      properties:
+        clientId:
+          type: string
+        displayName:
+          type: string
+        description:
+          type: string
+        principalType:
+          type: string
+        scope:
+          type: string
+        objectId:
+          type: string
+        roles:
+          type: array
+          items:
+            type: string
+        secretExpiresAt:
+          type: string
+        tenantId:
+          type: string
+    ServicePrincipalDTO:
+      type: object
+      properties:
+        servicePrincipalId:
+          type: string
+          format: uuid
+        tenantId:
+          type: string
+          format: uuid
+        clientId:
+          type: string
+        displayName:
+          type: string
+        description:
+          type: string
+        principalType:
+          type: string
+        scope:
+          type: string
+        objectId:
+          type: string
+        roles:
+          type: array
+          items:
+            type: string
+        secretExpiresAt:
+          type: string
+          format: date-time
+        isActive:
+          type: boolean
+        createdAtUTC:
+          type: string
+          format: date-time
+        createdBy:
+          type: string
+    CreateRoleRequest:
+      required:
+      - applicableScopes
+      - permissions
+      - roleName
+      type: object
+      properties:
+        roleName:
+          maxLength: 100
+          minLength: 3
+          pattern: "^[a-zA-Z0-9.-]+$"
+          type: string
+        description:
+          maxLength: 500
+          minLength: 0
+          type: string
+        permissions:
+          type: array
+          items:
+            $ref: '#/components/schemas/RolePermissionDTO'
+        applicableScopes:
+          maxLength: 500
+          minLength: 0
+          type: string
+    RolePermissionDTO:
+      required:
+      - permissionAction
+      type: object
+      properties:
+        permissionAction:
+          maxLength: 100
+          minLength: 0
+          pattern: "^[a-z]+\\.[a-z]+$"
+          type: string
+        resourceType:
+          maxLength: 50
+          minLength: 0
+          pattern: "^[A-Z_]+$"
+          type: string
+        conditions:
+          maxLength: 1000
+          minLength: 0
+          type: string
+    RoleDTO:
+      type: object
+      properties:
+        roleId:
+          type: string
+          format: uuid
+        tenantId:
+          type: string
+          format: uuid
+        roleName:
+          type: string
+        description:
+          type: string
+        applicableScopes:
+          type: string
+        isSystemRole:
+          type: boolean
+        permissions:
+          type: array
+          items:
+            $ref: '#/components/schemas/RolePermissionDTO'
+        isActive:
+          type: boolean
+        createdAtUTC:
+          type: string
+          format: date-time
+        createdBy:
+          type: string
+        updatedAtUTC:
+          type: string
+          format: date-time
+        updatedBy:
+          type: string
+    AssignRoleRequest:
+      required:
+      - resourceId
+      - roleId
+      - userId
+      type: object
+      properties:
+        userId:
+          type: string
+          format: uuid
+        roleId:
+          type: string
+          format: uuid
+        resourceId:
+          type: string
+          format: uuid
+        expiresAt:
+          type: string
+          format: date-time
+    CreateResourceRequest:
+      required:
+      - resourceName
+      - resourceType
+      type: object
+      properties:
+        parentResourceId:
+          type: string
+          format: uuid
+        resourceType:
+          pattern: ORGANIZATION|COUNTRY|REGION|SITE|DEVICE
+          type: string
+        resourceName:
+          maxLength: 255
+          minLength: 0
+          type: string
+        description:
+          maxLength: 1000
+          minLength: 0
+          type: string
+    ChangePasswordRequest:
+      type: object
+      properties:
+        currentPassword:
+          type: string
+        newPassword:
+          type: string
+    AuthorizationCheckRequest:
+      required:
+      - action
+      - resourceId
+      - userId
+      type: object
+      properties:
+        userId:
+          type: string
+          format: uuid
+        resourceId:
+          type: string
+          format: uuid
+        action:
+          type: string
+    AuthorizationCheckResponse:
+      type: object
+      properties:
+        userId:
+          type: string
+          format: uuid
+        resourceId:
+          type: string
+          format: uuid
+        action:
+          type: string
+        allowed:
+          type: boolean
+        reason:
+          type: string
+    BatchAuthorizationCheckRequest:
+      required:
+      - checks
+      - userId
+      type: object
+      properties:
+        userId:
+          type: string
+          format: uuid
+        checks:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResourceActionPair'
+    ResourceActionPair:
+      required:
+      - action
+      - resourceId
+      type: object
+      properties:
+        resourceId:
+          type: string
+          format: uuid
+        action:
+          type: string
+    AuthorizationResult:
+      type: object
+      properties:
+        resourceId:
+          type: string
+          format: uuid
+        action:
+          type: string
+        allowed:
+          type: boolean
+        reason:
+          type: string
+    BatchAuthorizationCheckResponse:
+      type: object
+      properties:
+        userId:
+          type: string
+          format: uuid
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuthorizationResult'
+    ServicePrincipalInfo:
+      type: object
+      properties:
+        id:
+          type: string
+        clientId:
+          type: string
+        displayName:
+          type: string
+        roles:
+          type: array
+          items:
+            type: string
+    TokenValidationResponse:
+      type: object
+      properties:
+        valid:
+          type: boolean
+        tokenType:
+          type: string
+        user:
+          $ref: '#/components/schemas/UserInfo'
+        servicePrincipal:
+          $ref: '#/components/schemas/ServicePrincipalInfo'
+        error:
+          type: string
+    UserInfo:
+      type: object
+      properties:
+        id:
+          type: string
+          description: "azure ad object id"
+        databaseId:
+          type: string
+          description: "database user id (internal identifier for api operations)"
+        email:
+          type: string
+        displayName:
+          type: string
+        customerId:
+          type: string
+        roles:
+          type: array
+          items:
+            type: string
+        permissions:
+          type: array
+          items:
+            type: string
+        subscriptionTier:
+          type: string
+        accountEnabled:
+          type: boolean
+    TokenRequest:
+      required:
+      - scope
+      type: object
+      properties:
+        clientId:
+          type: string
+        clientSecret:
+          type: string
+        scope:
+          type: string
+    TokenResponse:
+      type: object
+      properties:
+        access_token:
+          type: string
+        token_type:
+          type: string
+        expires_in:
+          type: integer
+          format: int32
+        scope:
+          type: string
+    OboTokenRequest:
+      required:
+      - clientId
+      - clientSecret
+      - scope
+      - userToken
+      type: object
+      properties:
+        clientId:
+          type: string
+        clientSecret:
+          type: string
+        userToken:
+          type: string
+        scope:
+          type: string
+        requestedTokenUse:
+          type: string
+    CheckAccessRequest:
+      required:
+      - action
+      - resourceId
+      type: object
+      properties:
+        userId:
+          type: string
+          format: uuid
+          description: |
+            Optional. User ID to check authorization for.
+            - **Self-check**: Omit this field. System derives from JWT token.
+            - **Admin override**: Provide to check another user's access (requires 'iam.auth.check-access' permission).
+            - **Service Principal**: Provide to specify which user to check (requires 'iam.authorization.delegate' role).
+        action:
+          pattern: "^[a-z]+\\.[a-z]+$"
+          type: string
+          description: "The action to check permission for (format: resource.action, e.g., 'device.read')"
+        resourceId:
+          type: string
+          format: uuid
+          description: "The resource ID to check access for"
+        tenantId:
+          type: string
+          format: uuid
+          description: |
+            Optional. Tenant ID for the authorization check.
+            - **Self-check**: Omit this field. System derives from JWT token.
+            - **Admin override**: Omit this field (cannot override tenant - enforced from admin's context).
+            - **Service Principal**: REQUIRED. Must provide to specify which tenant to check (enables cross-tenant access).
+    CheckAccessResponse:
+      type: object
+      properties:
+        allowed:
+          type: boolean
+        userId:
+          type: string
+          format: uuid
+        action:
+          type: string
+        resourceId:
+          type: string
+          format: uuid
+        tenantId:
+          type: string
+          format: uuid
+        reason:
+          type: string
+        timestamp:
+          type: string
+  securitySchemes:
+    BearerAuth:
+      type: http
+      description: jwt token obtained from azure ad or /auth/token endpoint
+      scheme: bearer
+      bearerFormat: JWT

@@ -1,0 +1,149 @@
+# Reference folder - not to be pushed to git
+reference/
+
+### Spring Boot ###
+HELP.md
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Maven ###
+.mvn/
+mvnw
+mvnw.cmd
+
+### Logs ###
+logs/
+*.log
+
+### OS ###
+.DS_Store
+
+### Binary files - never commit ###
+*.class
+*.zip
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+*.war
+*.ear
+*.nar
+
+### Infrastructure (separate repo) ###
+terraform/
+helios-infra/
+
+### Documentation and tooling ###
+postman/
+postman_new/
+scripts/
+docs/
+k8s-temp/
+
+### Test projects ###
+test-fabric-connection/
+weather-service/
+venv/
+iam-testing-ui/
+
+### Other excludes ###
+*.sql
+*.sh
+*.py
+FABRIC-MIGRATION-SUMMARY.md
+
+### Infrastructure (separate repo) ###
+terraform/
+helios-infra/
+
+### Documentation and tooling ###
+postman/
+postman_new/
+scripts/
+docs/
+k8s-temp/
+
+### Test projects ###
+test-fabric-connection/
+weather-service/
+venv/
+
+### Other excludes ###
+*.sql
+*.sh
+*.py
+FABRIC-MIGRATION-SUMMARY.md
+Thumbs.db
+
+### Application specific ###
+application-local.yml
+application-local.properties
+
+### Sensitive configuration files - never commit ###
+# Actual config files with secrets (use .example files instead)
+src/main/resources/application-azure-prod.yml
+src/test/resources/application-fabric-test.yml
+
+# Other sensitive files
+**/application-secrets.yml
+**/application-secrets.properties
+**/*.env
+.env
+.env.local
+.env.*.local
+
+### Ad-hoc queries and scripts ###
+query_*.sql
+*.sql.bak
+
+### Documentation files (keep only README.md) ###
+*-SUMMARY.md
+*-COMPLETE.md
+*-STATUS.md
+DEVOPS-HANDOFF.md
+QUICKSTART.md
+*.md.bak
+
+### Utility and seeding files (local use only) ###
+src/main/java/com/iam/util/
+src/test/java/com/iam/util/
+
+### OPA policy files (not used) ###
+src/main/resources/policies/
+*.rego
+
+### CLI backup files ###
+qcell-admin-cli/.env.bak
+qcell-admin-cli/**/*.bak
+
+### OBO configuration files with secrets - never commit ###
+**/obo-config*.json
+qcell-admin-cli/*-credentials.json

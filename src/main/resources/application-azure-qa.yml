@@ -1,0 +1,15 @@
+# Azure QA Environment Configuration
+spring:
+  datasource:
+    username: ""
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: none
+  flyway:
+    enabled: false
+
+  azure:
+    ad:
+      authentication-mode: MANAGED_IDENTITY
+      extension-app-id: ${AZURE_AD_CLIENT_ID}

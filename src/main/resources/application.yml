@@ -1,0 +1,106 @@
+spring:
+  application:
+    name: iam
+  
+  # Profile configuration
+  profiles:
+    active: dev
+  
+  # JPA/Hibernate configuration
+  jpa:
+    hibernate:
+      ddl-auto: validate
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.SQLServerDialect
+    open-in-view: false
+
+  # Azure SQL Database configuration
+  # for local development, use application-local.yml (not committed to git)
+  datasource:
+    url: ${AZURE_SQL_URL}
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    username: ${AZURE_SQL_USERNAME}
+    password: ${AZURE_SQL_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  # Flyway configuration
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+    validate-on-migrate: true
+
+  # Security configuration
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${AZURE_AD_ISSUER_URI}
+          audiences: ${AZURE_AD_AUDIENCE}
+
+# azure ad graph api configuration
+azure:
+  ad:
+    tenant-id: ${AZURE_AD_TENANT_ID}
+    client-id: ${AZURE_AD_CLIENT_ID}
+    client-secret: ${AZURE_AD_CLIENT_SECRET}
+    graph-api-endpoint: ${AZURE_GRAPH_API_ENDPOINT:https://graph.microsoft.com/v1.0}
+
+# obo flow mock services configuration (only used in non-prod for testing)
+obo:
+  service1:
+    client-id: ${OBO_SERVICE1_CLIENT_ID}
+    client-secret: ${OBO_SERVICE1_CLIENT_SECRET}
+  service2:
+    scope: ${OBO_SERVICE2_SCOPE}
+
+# Server configuration
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+# Actuator configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+
+# Logging configuration
+logging:
+  level:
+    com.iam: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.web: INFO
+    org.hibernate: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# springdoc-openapi configuration
+springdoc:
+  api-docs:
+    enabled: true
+    path: /api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+  show-actuator: false
+  packages-to-scan: com.iam.controller
+

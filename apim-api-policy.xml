@@ -1,0 +1,19 @@
+<policies>
+    <inbound>
+        <base />
+        <!-- Set correct Host header for ingress controller -->
+        <set-header name="Host" exists-action="override">
+            <value>api.internal.com</value>
+        </set-header>
+    </inbound>
+    <backend>
+        <base />
+    </backend>
+    <outbound>
+        <base />
+    </outbound>
+    <on-error>
+        <base />
+    </on-error>
+</policies>
+

@@ -1,0 +1,29 @@
+{
+  "role": {
+    "name": "iam-service"
+  },
+  "sampling": {
+    "percentage": 25,
+    "overrides": [
+      {
+        "telemetryType": "exception",
+        "percentage": 100
+      },
+      {
+        "telemetryType": "request",
+        "attributes": [
+          {
+            "key": "http.status_code",
+            "value": "5.*",
+            "matchType": "regexp"
+          }
+        ],
+        "percentage": 100
+      }
+    ]
+  },
+  "preview": {
+    "captureControllerSpans": true
+  }
+}
+

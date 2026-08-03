@@ -1,0 +1,52 @@
+[tool.poetry]
+name = "qcell-admin-cli"
+version = "0.1.0"
+description = "QCell Admin CLI - Automated creation of Service Principals and AI Agent Principals"
+authors = ["QCell Team"]
+readme = "README.md"
+packages = [{include = "qcell_admin_cli"}]
+
+[tool.poetry.dependencies]
+python = "^3.9"
+typer = {extras = ["all"], version = "^0.12.0"}
+rich = "^13.7.0"
+requests = "^2.31.0"
+pydantic = "^2.5.0"
+python-dotenv = "^1.0.0"
+msal = "^1.35.0"
+python-dateutil = "^2.8.2"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.3"
+pytest-cov = "^4.1.0"
+black = "^23.12.0"
+ruff = "^0.1.8"
+mypy = "^1.7.1"
+
+[tool.poetry.scripts]
+qcell-admin-cli = "qcell_admin_cli.main:app"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 100
+target-version = ['py39']
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+

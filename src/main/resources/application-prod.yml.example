@@ -1,0 +1,49 @@
+# Production Profile Configuration - EXAMPLE FILE
+#
+# IMPORTANT: This is an example file. Copy this to application-prod.yml and update with your actual values.
+# The actual application-prod.yml file is gitignored to prevent committing secrets.
+#
+# For production deployments, use Azure Key Vault references in App Service settings.
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.SQLServerDialect
+    open-in-view: false
+
+  # Azure SQL Database configuration (for production)
+  datasource:
+    url: ${AZURE_SQL_URL}
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    username: ${AZURE_SQL_USERNAME}
+    password: ${AZURE_SQL_PASSWORD}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  # Flyway configuration
+  flyway:
+    enabled: true
+    baseline-on-migrate: false
+    locations: classpath:db/migration
+    validate-on-migrate: true
+
+# Security - use environment variables in production
+spring.security:
+  user:
+    name: ${ADMIN_USERNAME:admin}
+    password: ${ADMIN_PASSWORD:changeme}
+
+logging:
+  level:
+    com.iam: INFO
+    org.springframework: WARN
+  file:
+    name: logs/iam-application.log
+

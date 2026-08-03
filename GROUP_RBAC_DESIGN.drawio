@@ -1,0 +1,199 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Group-Based RBAC System Design" id="group-rbac-design">
+    <mxGraphModel dx="1434" dy="780" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="Group-Based RBAC System Design" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=24;fontColor=#000000;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="400" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Core Entities Section -->
+        <mxCell id="entities-title" value="Core Entities" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#000000;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="20" y="80" width="200" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- User Entity -->
+        <mxCell id="user-entity" value="User&#xa;userId (UUID)&#xa;email&#xa;tenantId" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="120" width="140" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Group Entity -->
+        <mxCell id="group-entity" value="Group&#xa;groupId (UUID)&#xa;groupName&#xa;description&#xa;tenantId&#xa;isDeleted" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="180" y="120" width="140" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- Role Entity -->
+        <mxCell id="role-entity" value="Role&#xa;roleId (UUID)&#xa;roleName&#xa;permissions[]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="340" y="120" width="140" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Resource Entity -->
+        <mxCell id="resource-entity" value="Resource&#xa;resourceId (UUID)&#xa;resourceType&#xa;parentResourceId&#xa;tenantId" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="500" y="120" width="160" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- GroupMember Entity -->
+        <mxCell id="groupmember-entity" value="GroupMember&#xa;groupId&#xa;userId&#xa;isDeleted" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="680" y="120" width="140" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- RoleAssignment Entity -->
+        <mxCell id="roleassignment-entity" value="RoleAssignment&#xa;assignmentId (UUID)&#xa;roleId&#xa;principalId (User/Group)&#xa;principalType (USER/GROUP)&#xa;resourceId&#xa;isDeleted" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="840" y="120" width="220" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- API Operations Section -->
+        <mxCell id="api-title" value="API Operations" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#000000;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="20" y="260" width="200" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Group Management APIs -->
+        <mxCell id="group-mgmt" value="Group Management&#xa;&#xa;POST /groups - Create&#xa;GET /groups - List&#xa;GET /groups/{id} - Get&#xa;PUT /groups/{id} - Update&#xa;DELETE /groups/{id} - Delete" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="300" width="220" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Group Membership APIs -->
+        <mxCell id="member-mgmt" value="Group Membership&#xa;&#xa;POST /groups/{id}/members - Add&#xa;GET /groups/{id}/members - List&#xa;DELETE /groups/{id}/members/{userId}&#xa;  - Remove" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="260" y="300" width="260" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Role Assignment APIs -->
+        <mxCell id="role-mgmt" value="Group Role Assignment&#xa;&#xa;POST /groups/{id}/roles - Assign&#xa;GET /groups/{id}/roles - List&#xa;DELETE /groups/{id}/roles/{roleId}/&#xa;  resources/{resourceId} - Revoke" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="540" y="300" width="280" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Access Check API -->
+        <mxCell id="access-check" value="Access Check&#xa;&#xa;POST /access/check&#xa;Input: userId, action, resourceId&#xa;Output: allowed (boolean)&#xa;        reason (string)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="840" y="300" width="220" height="120" as="geometry" />
+        </mxCell>
+
+
+
+
+        <!-- Access Check Flow Section -->
+        <mxCell id="flow-title" value="Access Check Evaluation Flow" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#000000;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="20" y="450" width="300" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Step 1 -->
+        <mxCell id="step1" value="1. Retrieve User Direct&#xa;Role Assignments" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="490" width="180" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Step 2 -->
+        <mxCell id="step2" value="2. Retrieve User&#xa;Group Memberships" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="220" y="490" width="180" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Step 3 -->
+        <mxCell id="step3" value="3. Retrieve Group&#xa;Role Assignments" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="420" y="490" width="180" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Step 4 -->
+        <mxCell id="step4" value="4. Check Each Assignment:&#xa;- Role has permission?&#xa;- At resource or ancestor?" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;align=left;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="620" y="490" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Step 5 -->
+        <mxCell id="step5" value="5. Return Result:&#xa;allowed = true/false" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="840" y="490" width="180" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Arrows between steps -->
+        <mxCell id="arrow1" value="" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;" edge="1" parent="1" source="step1" target="step2">
+          <mxGeometry width="50" height="50" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow2" value="" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;" edge="1" parent="1" source="step2" target="step3">
+          <mxGeometry width="50" height="50" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow3" value="" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;" edge="1" parent="1" source="step3" target="step4">
+          <mxGeometry width="50" height="50" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow4" value="" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;" edge="1" parent="1" source="step4" target="step5">
+          <mxGeometry width="50" height="50" relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Resource Hierarchy Section -->
+        <mxCell id="hierarchy-title" value="Resource Hierarchy" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#000000;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="20" y="580" width="200" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Organization Level -->
+        <mxCell id="org-level" value="Organization" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="240" y="620" width="160" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Country Level -->
+        <mxCell id="country-level" value="Country" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="240" y="680" width="160" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Region Level -->
+        <mxCell id="region-level" value="Region" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="240" y="740" width="160" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Site Level -->
+        <mxCell id="site-level" value="Site" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="240" y="800" width="160" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Device Level -->
+        <mxCell id="device-level" value="Device" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="240" y="860" width="160" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Hierarchy Arrows -->
+        <mxCell id="h-arrow1" value="" style="endArrow=classic;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="org-level" target="country-level">
+          <mxGeometry width="50" height="50" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="h-arrow2" value="" style="endArrow=classic;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="country-level" target="region-level">
+          <mxGeometry width="50" height="50" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="h-arrow3" value="" style="endArrow=classic;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="region-level" target="site-level">
+          <mxGeometry width="50" height="50" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="h-arrow4" value="" style="endArrow=classic;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="site-level" target="device-level">
+          <mxGeometry width="50" height="50" relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Hierarchy Description -->
+        <mxCell id="hierarchy-desc" value="Permissions at higher levels&#xa;apply to all child resources&#xa;&#xa;Org permissions apply to all&#xa;Country, Region, Site, Device&#xa;&#xa;Country permissions apply to&#xa;Region, Site, Device&#xa;&#xa;Region permissions apply to&#xa;Site, Device&#xa;&#xa;Site permissions apply to&#xa;Device only" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="440" y="620" width="220" height="280" as="geometry" />
+        </mxCell>
+
+        <!-- Group Inheritance Section -->
+        <mxCell id="inheritance-title" value="Group-Based Access Inheritance" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#000000;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="700" y="580" width="350" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- User joins group -->
+        <mxCell id="join-group" value="User added to Group&#xa;User inherits all group&#xa;role assignments" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="700" y="620" width="160" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Role assigned to group -->
+        <mxCell id="assign-role" value="Role assigned to Group&#xa;All group members&#xa;receive permission" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="880" y="620" width="160" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- User removed from group -->
+        <mxCell id="leave-group" value="User removed from Group&#xa;User loses access granted&#xa;through that group" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="700" y="700" width="160" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Role revoked from group -->
+        <mxCell id="revoke-role" value="Role revoked from Group&#xa;All members lose permission&#xa;unless granted elsewhere" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="880" y="700" width="160" height="60" as="geometry" />
+        </mxCell>
+
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
+

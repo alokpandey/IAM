@@ -1,0 +1,56 @@
+# integration test profile configuration
+# tests against real AKS deployment through APIM
+
+spring:
+  # disable database for integration tests (testing deployed service)
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+
+# apim configuration
+# temporarily using ingress directly until apim routing is fixed
+apim:
+  base-url: http://10.120.6.121/iam/api
+  host-header: api.internal.com
+  verify-ssl: false
+
+# azure ad configuration - external tenant
+azure:
+  ad:
+    tenant-id: f31dc09f-b3a3-4fe5-92bd-f91499994fc4
+    client-id: bca3e3f4-473a-49da-9631-6e7b3aba7b4a
+    client-secret: ${AZURE_AD_CLIENT_SECRET:REDACTED_SECRET}
+    token-endpoint: https://login.microsoftonline.com/f31dc09f-b3a3-4fe5-92bd-f91499994fc4/oauth2/v2.0/token
+    scope: api://bca3e3f4-473a-49da-9631-6e7b3aba7b4a/.default
+
+# test configuration
+test:
+  # test customer/tenant
+  customer:
+    tenant-id: 4ca6149c-7909-4a40-b08c-aa9365d6b802
+    organization-key: DEMO001
+    organization-name: Demo Customer 001
+  
+  # test data cleanup
+  cleanup:
+    enabled: true  # cleanup test data after tests
+    delay-seconds: 2  # delay before cleanup to allow azure ad sync
+  
+  # azure ad sync settings
+  azure-ad:
+    sync-timeout-seconds: 30  # max time to wait for azure ad sync
+    sync-poll-interval-ms: 1000  # poll interval for sync verification
+  
+  # test timeouts
+  timeouts:
+    api-call-seconds: 10
+    token-cache-seconds: 3000  # cache tokens for 50 minutes
+
+# logging
+logging:
+  level:
+    com.iam: DEBUG
+    io.restassured: DEBUG
+    org.springframework: WARN
+

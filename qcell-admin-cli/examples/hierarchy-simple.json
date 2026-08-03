@@ -1,0 +1,33 @@
+{
+  "_comment": "Simple organization hierarchy example",
+  "organization": {
+    "organizationKey": "acme-corp",
+    "organizationName": "ACME Corporation"
+  },
+  "hierarchy": [
+    {
+      "level": "region",
+      "key": "north-america",
+      "name": "North America",
+      "parentKey": null
+    },
+    {
+      "level": "site",
+      "key": "site-california",
+      "name": "California Solar Farm",
+      "parentKey": "north-america"
+    },
+    {
+      "level": "site",
+      "key": "site-texas",
+      "name": "Texas Wind Farm",
+      "parentKey": "north-america"
+    }
+  ],
+  "adminUser": {
+    "email": "admin-acme@heliosexternaldev.onmicrosoft.com",
+    "displayName": "ACME Administrator",
+    "accountEnabled": true
+  }
+}
+
